@@ -1,7 +1,6 @@
 import { createRouter, createWebHistory, createMemoryHistory } from 'vue-router'
 import Home from './pages/Home.vue'
 import About from './pages/About.vue'
-import Teachers from './pages/Teachers.vue'
 import Courses from './pages/Courses.vue'
 import CourseDetail from './pages/CourseDetail.vue'
 import Admissions from './pages/Admissions.vue'
@@ -21,7 +20,7 @@ export function createSiteRouter(server = false) {
       { path: '/about/overview/', component: About, meta: { title: '学校概要', aboutCategory: 'overview' } },
       { path: '/about/teachers/', component: About, meta: { title: '教師紹介', aboutCategory: 'teachers' } },
       { path: '/about/access/', component: About, meta: { title: 'アクセス', aboutCategory: 'access' } },
-      { path: '/teachers/', component: Teachers, meta: { title: '教師紹介' } },
+      { path: '/teachers/', redirect: '/about/teachers/' },
       { path: '/courses/', component: Courses, meta: { title: '学習コース' } },
       { path: '/courses/:slug/', component: CourseDetail, meta: { title: 'コース詳細' } },
       { path: '/admissions/', component: Admissions, meta: { title: '入学案内' } },
