@@ -33,8 +33,6 @@ function closeOnEscape(event) { if (event.key === 'Escape') open.value = false }
     <nav v-if="open" id="mobile-navigation" class="mobile-nav" aria-label="モバイルナビゲーション">
       <RouterLink to="/">ホーム <span>→</span></RouterLink>
       <template v-for="item in navigation" :key="item.to"><RouterLink :to="item.to">{{ item.label }} <span>→</span></RouterLink><div v-if="item.children" class="mobile-submenu"><RouterLink v-for="child in item.children" :key="child.to" :to="child.to">{{ child.label }}</RouterLink></div></template>
-      <RouterLink to="/about/#teachers">教師紹介 <span>→</span></RouterLink>
-      <RouterLink to="/about/#access">アクセス <span>→</span></RouterLink>
       <RouterLink to="/contact/" class="button button-primary">お問い合わせ・資料請求 <ArrowUpRight :size="16" /></RouterLink>
     </nav>
   </header>

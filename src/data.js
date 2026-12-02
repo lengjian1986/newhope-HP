@@ -53,7 +53,11 @@ export const communicationGallery = [
 ].map(([number, caption, width, height, category, position]) => ({ src: asset(`communication ${number}.png`), caption, width, height, category, position }))
 
 export const navigation = [
-  { to: '/about/', label: '学校案内' },
+  { to: '/about/', label: '学校案内', children: [
+    { to: '/about/overview/', label: '学校概要' },
+    { to: '/about/teachers/', label: '教師紹介' },
+    { to: '/about/access/', label: 'アクセス' },
+  ] },
   { to: '/courses/', label: '学習コース' },
   { to: '/admissions/', label: '入学案内' },
   { to: '/life/', label: '学校生活', children: [
@@ -65,8 +69,18 @@ export const navigation = [
 ]
 
 export const teachers = [
-  { role: '日本語担当', focus: '基礎日本語・会話', message: '間違いを恐れず、たくさん話してみましょう。一つひとつの挑戦を応援します。' },
-  { role: '進学指導担当', focus: '読解・作文・進路相談', message: '目標を一緒に整理して、あなたらしい進路へ。学習から出願準備まで支えます。' },
+  {
+    name: '小南智恵', role: '教務主任', focus: '日本語・日本文化・マナー',
+    biography: '関西大学大学院外国語教育学研究科博士課程前期過程修了。日本語学校を始め、専門学校、大学などで教えて23年。英検2級、フランス語検定2級、中国語検定3級、ハングル能力検定4級、スペイン語技能検定5級など、さまざまな語学学習経験あり。',
+    message: 'みなさんの夢が叶うようにお手伝いしたいです。',
+    fullMessage: 'みなさんの夢が叶うようにお手伝いしたいです。日本語はもちろん，日本文化やマナーも学んで、どこに行っても恥ずかしくない社会人になれるように、一緒に頑張りましょう。',
+  },
+  {
+    name: '小堀詩織', role: '講師・事務', focus: '日本語教育・生活サポート',
+    biography: 'ECC国際外語専門学校卒業。3年次編入にて、大阪府立大学地域保健学域教育福祉学類卒業。旅行会社を経て日本語学校に勤務。日本語教育だけでなく、旅行添乗員や不動産事務の経験あり。',
+    message: 'みなさんの困りごとに寄り添い、一緒に解決し、共に成長していけるように頑張ります！',
+    fullMessage: '日本語教育はもちろん、みなさんの日本での生活を全面的にサポートします。みなさんの困りごとに寄り添い、一緒に解決し、共に成長していけるように頑張ります！',
+  },
   { role: '文化体験担当', focus: '日本文化・コミュニケーション', message: '言葉と文化を、体験を通して楽しく。教室の外にも学びは広がっています。' },
 ]
 

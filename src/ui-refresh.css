@@ -173,3 +173,29 @@ h1, h2, h3 { letter-spacing: -.035em; font-weight: 600; }
 .life-daily, .life-activity-photos { margin-top: 40px; }
 .life-daily h3 { margin-bottom: 12px; }
 .life-daily > p { margin-bottom: 24px; }
+
+.teacher-detail-link { margin-top: 32px; }
+.teacher-details { display: grid; gap: 56px; }
+.teacher-details > .image-note { margin-top: 0; }
+.teacher-detail { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 48px; padding-bottom: 48px; border-bottom: 1px solid var(--line); }
+.teacher-detail-portrait img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.teacher-detail-portrait .teacher-role { margin-top: 16px; }
+.teacher-detail-copy h2 { font-size: 26px; margin-bottom: 24px; overflow-wrap: anywhere; }
+.teacher-detail-facts { margin: 0 0 28px; }
+.teacher-detail-facts > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 24px; align-items: start; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.teacher-detail-facts dt { color: var(--soft-text); font-size: 14px; line-height: 1.9; }
+.teacher-detail-facts dd { margin: 0; font-size: 14px; overflow-wrap: anywhere; line-height: 1.9; }
+.teacher-detail-copy h3 { font-size: 18px; margin-bottom: 12px; }
+.teacher-detail-message { line-height: 2; overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+  .teacher-details { gap: 36px; }
+  .teacher-detail { grid-template-columns: 1fr; gap: 24px; padding-bottom: 32px; }
+  .teacher-detail-portrait { max-width: 400px; }
+  .teacher-detail-copy h2 { font-size: 22px; }
+  .teacher-detail-facts > div { grid-template-columns: 100px minmax(0, 1fr); gap: 12px; }
+  .teacher-detail-link { width: 100%; font-size: 13px; padding-inline: 12px; }
+}
+
+.about-navigation { padding-top: 36px; }
+.about-navigation + .section { padding-top: 36px; }
+@media (max-width: 767px) { .about-navigation { padding-top: 24px; } }

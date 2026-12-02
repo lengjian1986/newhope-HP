@@ -1,4 +1,5 @@
 <script setup>
+import { ArrowRight } from 'lucide-vue-next'
 import { assets, teachers } from '../data.js'
 </script>
 <template>
@@ -9,10 +10,11 @@ import { assets, teachers } from '../data.js'
       <div class="teacher-grid">
         <article v-for="(teacher, i) in teachers" :key="teacher.role" class="teacher-profile">
           <img :src="assets.teachers[i]" :alt="`${teacher.role}のイメージ（AI生成）`" loading="lazy" width="786" height="620" />
-          <p class="teacher-role">{{ teacher.role }}</p><h3>氏名：正式情報を掲載予定</h3><p class="teacher-focus">担当分野：{{ teacher.focus }}</p><p class="teacher-message">「{{ teacher.message }}」</p>
+          <p class="teacher-role">{{ teacher.role }}</p><h3>{{ teacher.name || '氏名：正式情報を掲載予定' }}</h3><p class="teacher-focus">担当分野：{{ teacher.focus }}</p><p class="teacher-message">「{{ teacher.message }}」</p>
         </article>
       </div>
-      <p class="image-note">※ 写真はAIで生成した架空の日本人女性教師のイメージです。氏名・経歴・担当科目は正式資料に差し替えます。</p>
+      <RouterLink to="/teachers/" class="button button-outline teacher-detail-link">先生の詳しいプロフィールを見る <ArrowRight :size="16" /></RouterLink>
+      <p class="image-note">※ 写真はAIで生成した架空の日本人女性教師のイメージです。未掲載の氏名・経歴などは順次更新します。</p>
     </div>
   </section>
 </template>

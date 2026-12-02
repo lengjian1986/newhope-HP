@@ -14,7 +14,7 @@ import { navigation, school, assets } from '../data.js'
       <p>受付時間：{{ school.receptionHours }} ／ 定休日：{{ school.closedDays }}</p>
       <nav aria-label="フッターナビゲーション" class="footer-nav">
         <RouterLink v-for="item in navigation" :key="item.to" :to="item.to">{{ item.label }}</RouterLink>
-        <RouterLink to="/about/#teachers">教師紹介</RouterLink><RouterLink to="/about/#access">アクセス</RouterLink>
+        <RouterLink to="/about/teachers/">教師紹介</RouterLink><RouterLink to="/about/access/">アクセス</RouterLink>
       </nav>
       <RouterLink class="button button-primary footer-cta" to="/contact/">お問い合わせ・資料請求 <ArrowRight :size="16" /></RouterLink>
       <div class="footer-bottom"><RouterLink to="/privacy/">プライバシーポリシー</RouterLink><small>© New Hope language school</small></div>

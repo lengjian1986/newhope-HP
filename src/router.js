@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory, createMemoryHistory } from 'vue-router'
 import Home from './pages/Home.vue'
 import About from './pages/About.vue'
+import Teachers from './pages/Teachers.vue'
 import Courses from './pages/Courses.vue'
 import CourseDetail from './pages/CourseDetail.vue'
 import Admissions from './pages/Admissions.vue'
@@ -16,7 +17,11 @@ export function createSiteRouter(server = false) {
     history: server ? createMemoryHistory(import.meta.env.BASE_URL) : createWebHistory(import.meta.env.BASE_URL),
     routes: [
       { path: '/', component: Home, meta: { title: '大阪で、日本語の新しい一歩を。' } },
-      { path: '/about/', component: About, meta: { title: '学校案内' } },
+      { path: '/about/', redirect: to => to.hash === '#teachers' ? '/about/teachers/' : to.hash === '#access' ? '/about/access/' : '/about/overview/' },
+      { path: '/about/overview/', component: About, meta: { title: '学校概要', aboutCategory: 'overview' } },
+      { path: '/about/teachers/', component: About, meta: { title: '教師紹介', aboutCategory: 'teachers' } },
+      { path: '/about/access/', component: About, meta: { title: 'アクセス', aboutCategory: 'access' } },
+      { path: '/teachers/', component: Teachers, meta: { title: '教師紹介' } },
       { path: '/courses/', component: Courses, meta: { title: '学習コース' } },
       { path: '/courses/:slug/', component: CourseDetail, meta: { title: 'コース詳細' } },
       { path: '/admissions/', component: Admissions, meta: { title: '入学案内' } },
@@ -32,7 +37,7 @@ export function createSiteRouter(server = false) {
     ],
     scrollBehavior(to, from, savedPosition) {
       if (savedPosition) return savedPosition
-      if (!to.hash && to.path.startsWith('/life/') && from.path.startsWith('/life/')) return false
+      if (!to.hash && ['/life/', '/about/'].some(prefix => to.path.startsWith(prefix) && from.path.startsWith(prefix))) return false
       if (to.hash) return { el: to.hash, top: 100 }
       return { top: 0 }
     },
