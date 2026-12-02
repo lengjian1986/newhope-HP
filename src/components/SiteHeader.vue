@@ -1,13 +1,15 @@
 <script setup>
 import { ref, watch, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { Menu, X, ArrowUpRight } from 'lucide-vue-next'
+import { Menu, X, ArrowUpRight, ChevronDown } from 'lucide-vue-next'
 import { navigation, assets } from '../data.js'
 
 const open = ref(false)
+const expandedMenu = ref(null)
+function toggleSubmenu(to) { expandedMenu.value = expandedMenu.value === to ? null : to }
 const route = useRoute()
 watch(() => route.fullPath, () => { open.value = false })
-watch(open, (value) => { if (typeof document !== 'undefined') document.body.classList.toggle('menu-open', value) })
+watch(open, (value) => { if (!value) expandedMenu.value = null; if (typeof document !== 'undefined') document.body.classList.toggle('menu-open', value) })
 onUnmounted(() => { if (typeof document !== 'undefined') document.body.classList.remove('menu-open') })
 function closeOnEscape(event) { if (event.key === 'Escape') open.value = false }
 </script>
@@ -32,7 +34,13 @@ function closeOnEscape(event) { if (event.key === 'Escape') open.value = false }
     </div>
     <nav v-if="open" id="mobile-navigation" class="mobile-nav" aria-label="モバイルナビゲーション">
       <RouterLink to="/">ホーム <span>→</span></RouterLink>
-      <template v-for="item in navigation" :key="item.to"><RouterLink :to="item.to">{{ item.label }} <span>→</span></RouterLink><div v-if="item.children" class="mobile-submenu"><RouterLink v-for="child in item.children" :key="child.to" :to="child.to">{{ child.label }}</RouterLink></div></template>
+      <template v-for="(item, index) in navigation" :key="item.to">
+        <template v-if="item.children">
+          <div class="mobile-nav-parent"><RouterLink :to="item.to">{{ item.label }}</RouterLink><button class="submenu-toggle" :aria-expanded="expandedMenu === item.to" :aria-controls="`mobile-submenu-${index}`" :aria-label="`${item.label}のサブメニュー`" @click="toggleSubmenu(item.to)"><ChevronDown :size="20" aria-hidden="true" /></button></div>
+          <div v-if="expandedMenu === item.to" :id="`mobile-submenu-${index}`" class="mobile-submenu"><RouterLink v-for="child in item.children" :key="child.to" :to="child.to">{{ child.label }}</RouterLink></div>
+        </template>
+        <RouterLink v-else :to="item.to">{{ item.label }} <span>→</span></RouterLink>
+      </template>
       <RouterLink to="/contact/" class="button button-primary">お問い合わせ・資料請求 <ArrowUpRight :size="16" /></RouterLink>
     </nav>
   </header>

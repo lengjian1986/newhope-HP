@@ -31,6 +31,7 @@ test('mobile menu, teacher anchor and photo carousel work', async ({ page }) => 
   await page.goto('/')
   await page.getByRole('button', { name: 'メニューを開く' }).click()
   await expect(page.locator('.menu-toggle')).toHaveAttribute('aria-expanded', 'true')
+  await page.getByRole('button', { name: '学校案内のサブメニュー' }).click()
   await page.locator('#mobile-navigation').getByRole('link', { name: '教師紹介' }).click()
   await expect(page).toHaveURL(/about\/teachers\//)
   await expect(page.locator('#teachers')).toBeInViewport()

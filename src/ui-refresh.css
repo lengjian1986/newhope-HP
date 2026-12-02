@@ -199,3 +199,11 @@ h1, h2, h3 { letter-spacing: -.035em; font-weight: 600; }
 .about-navigation { padding-top: 36px; }
 .about-navigation + .section { padding-top: 36px; }
 @media (max-width: 767px) { .about-navigation { padding-top: 24px; } }
+
+.mobile-nav-parent { display: flex; align-items: center; border-bottom: 1px solid var(--line); flex-shrink: 0; }
+.mobile-nav-parent > a { flex: 1; padding-block: 16px; font-size: 18px; }
+.submenu-toggle { display: grid; place-items: center; width: 48px; height: 48px; flex-shrink: 0; background: transparent; color: var(--blue); border-radius: 6px; }
+.submenu-toggle svg { transition: transform .18s; }
+.submenu-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.submenu-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+@media (max-width: 767px) { .mobile-nav-parent > a { font-size: 16px; padding-block: 15px; } }
