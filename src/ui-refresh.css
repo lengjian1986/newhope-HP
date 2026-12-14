@@ -142,7 +142,7 @@ h1, h2, h3 { letter-spacing: -.035em; font-weight: 600; }
 
 .nav-group { position: relative; }
 .nav-submenu { display: none; position: absolute; top: 100%; left: -18px; min-width: 200px; padding: 12px 18px; background: white; border: 1px solid var(--line); box-shadow: 0 12px 28px #123b8314; }
-.nav-group:hover .nav-submenu, .nav-group:focus-within .nav-submenu { display: grid; }
+.nav-group:not(.submenu-dismissed):hover .nav-submenu, .nav-group:not(.submenu-dismissed):focus-within .nav-submenu { display: grid; }
 .nav-submenu a { font-size: 13px; }
 .mobile-submenu { display: grid; padding-left: 20px; }
 .mobile-nav .mobile-submenu a { font-size: 14px; padding-block: 12px; }

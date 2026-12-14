@@ -2,10 +2,16 @@
 import { ref, watch, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { Menu, X, ArrowUpRight, ChevronDown } from 'lucide-vue-next'
-import { navigation, assets } from '../data.js'
+import { navigation, assets, school } from '../data.js'
 
 const open = ref(false)
 const expandedMenu = ref(null)
+const dismissedDesktopMenu = ref(null)
+function dismissDesktopMenu(to, event) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  event.currentTarget.blur()
+  dismissedDesktopMenu.value = to
+}
 function toggleSubmenu(to) { expandedMenu.value = expandedMenu.value === to ? null : to }
 const route = useRoute()
 watch(() => route.fullPath, () => { open.value = false })
@@ -19,12 +25,12 @@ function closeOnEscape(event) { if (event.key === 'Escape') open.value = false }
     <div class="header-inner">
       <RouterLink to="/" class="brand brand-with-logo" aria-label="ニューホープ日本語学校 ホーム" @click="open = false">
         <img class="brand-symbol" :src="assets.logo" alt="" width="1920" height="1920" /><span class="brand-copy"><span class="brand-jp">ニューホープ日本語学校</span>
-        <span class="brand-en">New Hope language school</span></span>
+        <span class="brand-en">{{ school.englishName }}</span></span>
       </RouterLink>
       <nav class="desktop-nav" aria-label="メインナビゲーション">
-        <div v-for="item in navigation" :key="item.to" class="nav-group">
+        <div v-for="item in navigation" :key="item.to" class="nav-group" :class="{ 'submenu-dismissed': dismissedDesktopMenu === item.to }" @mouseenter="dismissedDesktopMenu = null" @focusin="dismissedDesktopMenu = null">
           <RouterLink :to="item.to">{{ item.label }}</RouterLink>
-          <div v-if="item.children" class="nav-submenu"><RouterLink v-for="child in item.children" :key="child.to" :to="child.to">{{ child.label }}</RouterLink></div>
+          <div v-if="item.children" class="nav-submenu"><RouterLink v-for="child in item.children" :key="child.to" :to="child.to" @click="dismissDesktopMenu(item.to, $event)">{{ child.label }}</RouterLink></div>
         </div>
       </nav>
       <RouterLink to="/contact/" class="header-contact">お問い合わせ <ArrowUpRight :size="14" /></RouterLink>

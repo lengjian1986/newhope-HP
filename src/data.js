@@ -5,7 +5,7 @@ export const school = {
   established: '2025年8月27日',
   receptionHours: '午前9:30～17:30',
   closedDays: '土日祝',
-  englishName: 'New Hope language school',
+  englishName: 'New Hope Japanese Language School',
   address: '大阪府大阪市西成区天神ノ森1丁目12-15',
   phone: '06-7502-6106',
   phoneHref: 'tel:0675026106',
@@ -21,7 +21,7 @@ export const school = {
 const asset = name => `${import.meta.env.BASE_URL}assets/${name}`
 
 export const assets = {
-  logo: asset('logo.png'), logoFull: asset('logo 01.jpg'),
+  logo: asset('logo.png'), logoFull: asset('logo 02.jpg'),
   hero: asset('YoF81.png'), heroMobile: asset('YoF81.png'), art: asset('xKjRp.png'),
   skyline: asset('skyline-clean.png'), classroom: asset('JXO2A.png'),
   teachers: ['RDxAf.png', 'vgCOz.png', 'o3n0jR.png'].map(asset),

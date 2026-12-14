@@ -36,7 +36,6 @@ export function createSiteRouter(server = false) {
     ],
     scrollBehavior(to, from, savedPosition) {
       if (savedPosition) return savedPosition
-      if (!to.hash && ['/life/', '/about/'].some(prefix => to.path.startsWith(prefix) && from.path.startsWith(prefix))) return false
       if (to.hash) return { el: to.hash, top: 100 }
       return { top: 0 }
     },
