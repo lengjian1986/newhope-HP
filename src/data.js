@@ -34,7 +34,7 @@ export const lifeGallery = [
   ['classroom 03.jpg', '学びと交流が生まれる教室', 1789, 1080],
   ['classroom 04.png', '自然光が差し込む教室', 1132, 1389],
   ['front 01.jpg', '受付・ラウンジ', 1980, 1080],
-  ['entrans 01.png', '校舎の外観', 1448, 1086],
+  ['entrans 03.png', '校舎の外観', 1448, 1086],
   ['entrans 02.png', '学校のエントランス', 1448, 1086],
 ].map(([file, caption, width, height]) => ({ src: asset(file), caption, width, height }))
 
