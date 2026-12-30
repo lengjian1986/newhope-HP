@@ -3,6 +3,7 @@ import { ref, reactive, nextTick } from 'vue'
 import { ElInput, ElButton } from 'element-plus'
 import { ArrowRight, ArrowLeft, Check, CircleCheck, CircleX } from 'lucide-vue-next'
 import PageHeading from '../components/PageHeading.vue'
+import PrivacyLink from '../components/PrivacyLink.vue'
 import { school } from '../data.js'
 const stage = ref('edit')
 const summary = ref(null)
@@ -65,7 +66,7 @@ async function send() {
 }
 </script>
 <template>
-  <PageHeading title="お問い合わせ" eyebrow="CONTACT US" description="入学相談・資料請求など、お気軽にお問い合わせください。" /><section class="section"><div class="container contact-content"><h2>あなたの「知りたい」を<br class="mobile-only" />お聞かせください。</h2><p>内容を確認のうえ、担当者よりご連絡いたします。<br />＊は必須項目です。</p><div class="contact-methods"><a :href="school.phoneHref"><span>お電話でのお問い合わせ</span><strong>{{ school.phone }}</strong></a><div><span>メールアドレス</span><strong>{{ school.email }}</strong></div></div><p>受付時間：{{ school.receptionHours }}<br />定休日：{{ school.closedDays }}</p><p class="form-notice">下記フォームで内容をご確認のうえ、このページからお問い合わせを送信できます。</p>
+  <PageHeading title="お問い合わせ" eyebrow="CONTACT US" description="入学相談・資料請求など、お気軽にお問い合わせください。" /><section class="section"><div class="container contact-content"><h2>あなたの「知りたい」を<br class="mobile-only" />お聞かせください。</h2><p>内容を確認のうえ、担当者よりご連絡いたします。<br />＊は必須項目です。</p><div class="contact-methods"><a :href="school.phoneHref"><span>お電話でのお問い合わせ</span><strong>{{ school.phone }}</strong></a><div><span>メールアドレス</span><strong>{{ school.email }}</strong></div></div><p>受付時間：{{ school.receptionHours }}<br />定休日：{{ school.closedDays }}</p><p class="form-notice">ご入力いただいた情報は、お問い合わせへの回答、資料の送付、学校見学の日程調整など、ご希望に応じた連絡に利用します。確認画面で「送信する」を押すと、FormSubmit を通じて本校に送信されます。</p>
     <form v-if="stage === 'edit'" class="contact-form" @submit.prevent="confirm">
       <div class="form-honeypot" aria-hidden="true"><label for="inquiry-website">Website</label><input id="inquiry-website" v-model="honey" name="website" autocomplete="off" tabindex="-1" /></div>
       <div class="field"><label for="inquiry-type">お問い合わせ種別 <span>＊</span></label><select id="inquiry-type" v-model="form.type" required><option>入学について</option><option>学習コースについて</option><option>学校見学について</option><option>資料請求</option><option>その他</option></select></div>
@@ -73,7 +74,10 @@ async function send() {
       <div class="field"><label for="inquiry-email">メールアドレス <span>＊</span></label><ElInput id="inquiry-email" v-model.trim="form.email" name="email" type="email" autocomplete="email" placeholder="example@email.com" required maxlength="254"  size="large" /></div>
       <div class="field"><label for="inquiry-country">国・地域</label><ElInput id="inquiry-country" v-model.trim="form.country" name="country" autocomplete="country-name" placeholder="国・地域をご入力ください" maxlength="100"  size="large" /></div>
       <div class="field"><label for="inquiry-message">お問い合わせ内容 <span>＊</span></label><ElInput type="textarea" id="inquiry-message" v-model.trim="form.message" name="message" :rows="6" placeholder="ご相談内容をご入力ください" required maxlength="5000" /></div>
-      <label class="consent"><input v-model="form.consent" type="checkbox" required /><span><RouterLink to="/privacy/" target="_blank">個人情報の取り扱い</RouterLink>に同意する</span></label>
+      <div class="consent">
+        <input id="inquiry-consent" v-model="form.consent" type="checkbox" aria-labelledby="consent-text" required />
+        <span id="consent-text"><PrivacyLink>個人情報の取り扱い</PrivacyLink><label for="inquiry-consent">に同意する</label></span>
+      </div>
       <ElButton class="button button-primary" type="primary" native-type="submit" size="large">入力内容を確認する</ElButton>
     </form>
     <div v-else-if="stage === 'confirm'" ref="summary" class="contact-summary" tabindex="-1" :aria-busy="submitting">

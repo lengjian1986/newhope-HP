@@ -3,6 +3,7 @@ import { mount, flushPromises } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import { createSiteRouter } from '../src/router.js'
 import SiteHeader from '../src/components/SiteHeader.vue'
+import SiteFooter from '../src/components/SiteFooter.vue'
 import Home from '../src/pages/Home.vue'
 import News from '../src/pages/News.vue'
 import Contact from '../src/pages/Contact.vue'
@@ -149,6 +150,24 @@ describe('course and news pages', () => {
 })
 
 describe('inquiry form', () => {
+  test('the consent and footer links open the same PDF in a new tab', async () => {
+    const { wrapper: contact } = await setup(Contact, '/contact/')
+    const { wrapper: footer } = await setup(SiteFooter)
+    for (const link of [contact.get('.consent a'), footer.get('.footer-bottom a')]) {
+      expect(link.attributes()).toMatchObject({
+        href: `${import.meta.env.BASE_URL}privacy-policy.pdf`,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+      })
+      expect(link.attributes('download')).toBeUndefined()
+    }
+    expect(contact.get('.consent a').element.closest('label')).toBeNull()
+    const checkbox = contact.get('.consent input').element
+    expect(checkbox.checked).toBe(false)
+    contact.get('.consent label').element.click()
+    expect(checkbox.checked).toBe(true)
+  })
+
   test('fields have validation rules and confirmation preserves user edits', async () => {
     const { wrapper } = await setup(Contact, '/contact/')
     expect(wrapper.get('.contact-methods a').attributes('href')).toBe('tel:0675026106')

@@ -1,4 +1,5 @@
 <script setup>
+import PrivacyLink from './PrivacyLink.vue'
 import { ArrowRight, ArrowUp } from 'lucide-vue-next'
 import { navigation, school, assets } from '../data.js'
 </script>
@@ -17,7 +18,7 @@ import { navigation, school, assets } from '../data.js'
         <RouterLink to="/about/teachers/">教師紹介</RouterLink><RouterLink to="/about/access/">アクセス</RouterLink>
       </nav>
       <RouterLink class="button button-primary footer-cta" to="/contact/">お問い合わせ・資料請求 <ArrowRight :size="16" /></RouterLink>
-      <div class="footer-bottom"><RouterLink to="/privacy/">プライバシーポリシー</RouterLink><small>© {{ school.englishName }}</small></div>
+      <div class="footer-bottom"><PrivacyLink>プライバシーポリシー</PrivacyLink><small>© {{ school.englishName }}</small></div>
     </div>
   </footer>
 </template>
