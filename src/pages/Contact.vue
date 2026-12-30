@@ -66,7 +66,12 @@ async function send() {
 }
 </script>
 <template>
-  <PageHeading title="お問い合わせ" eyebrow="CONTACT US" description="入学相談・資料請求など、お気軽にお問い合わせください。" /><section class="section"><div class="container contact-content"><h2>あなたの「知りたい」を<br class="mobile-only" />お聞かせください。</h2><p>内容を確認のうえ、担当者よりご連絡いたします。<br />＊は必須項目です。</p><div class="contact-methods"><a :href="school.phoneHref"><span>お電話でのお問い合わせ</span><strong>{{ school.phone }}</strong></a><div><span>メールアドレス</span><strong>{{ school.email }}</strong></div></div><p>受付時間：{{ school.receptionHours }}<br />定休日：{{ school.closedDays }}</p><p class="form-notice">ご入力いただいた情報は、お問い合わせへの回答、資料の送付、学校見学の日程調整など、ご希望に応じた連絡に利用します。確認画面で「送信する」を押すと、FormSubmit を通じて本校に送信されます。</p>
+  <PageHeading title="お問い合わせ" eyebrow="CONTACT US" description="入学相談・資料請求など、お気軽にお問い合わせください。" /><section class="section"><div class="container contact-content"><h2>あなたの「知りたい」を<br class="mobile-only" />お聞かせください。</h2><p>内容を確認のうえ、担当者よりご連絡いたします。<br />＊は必須項目です。</p><div class="contact-methods"><a :href="school.phoneHref"><span>お電話でのお問い合わせ</span><strong>{{ school.phone }}</strong></a><div><span>メールアドレス</span><strong>{{ school.email }}</strong></div></div><p>受付時間：{{ school.receptionHours }}<br />定休日：{{ school.closedDays }}</p>
+    <p class="form-notice">
+      ご入力いただいた情報は、お問い合わせへの回答、資料の送付、学校見学の日程調整などに利用します。<br />
+      「送信する」を押すと、FormSubmit を通じて本校にメールで届きます。同サービスは送信内容を30日間保存します。運営法人の所在国、データの保存先、具体的な安全管理措置は公開情報からは確認できていません。<br />
+      旅券番号、在留カード番号、銀行口座情報などは入力しないでください。お電話でもご相談いただけます。
+    </p>
     <form v-if="stage === 'edit'" class="contact-form" @submit.prevent="confirm">
       <div class="form-honeypot" aria-hidden="true"><label for="inquiry-website">Website</label><input id="inquiry-website" v-model="honey" name="website" autocomplete="off" tabindex="-1" /></div>
       <div class="field"><label for="inquiry-type">お問い合わせ種別 <span>＊</span></label><select id="inquiry-type" v-model="form.type" required><option>入学について</option><option>学習コースについて</option><option>学校見学について</option><option>資料請求</option><option>その他</option></select></div>
