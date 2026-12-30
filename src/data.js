@@ -25,7 +25,7 @@ export const assets = {
   hero: asset('YoF81.png'), heroMobile: asset('YoF81.png'), art: asset('xKjRp.png'),
   skyline: asset('skyline-clean.png'), classroom: asset('JXO2A.png'),
   teachers: ['RDxAf.png', 'vgCOz.png', 'o3n0jR.png'].map(asset),
-  route: ['t8SrF.png', 'MzKnx.png', 'b8ouMO.png'].map(asset),
+  route: ['t8SrF.png', 'MzKnx.png', 'entrans 03.png'].map(asset),
 }
 
 export const lifeGallery = [
